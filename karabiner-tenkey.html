@@ -46,13 +46,16 @@ th{background:#f7f9fb;font-weight:700}
 </style>
 <style>
 :root{--bg:#f1fbff;--ink:#173c51;--muted:#466477;--accent:#10658a;--accent2:#d9f5ff;--line:#c4e7f0}
-body{background:linear-gradient(145deg,#e0f7ff,#fffef6 48%,#fff7ca) fixed}
-.hero{background:linear-gradient(115deg,#a9e7ff,#e4f9ff 55%,#ffe67d);color:var(--ink);box-shadow:0 8px 28px #4799bb20}
-.hero p,.kicker{color:#25516a;opacity:1}
-h1{font-size:clamp(24px,4vw,40px);line-height:1.45}
-.hero nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.hero a{background:#fff;color:#135876;text-decoration:none;padding:9px 16px;border-radius:26px;font-weight:bold}
-.hero a:last-child,.steps li:before{background:#ffe474;color:#493c13}
+body{background:#fff}
+.wrap .hero{background:white;color:#293947;box-shadow:none;border-radius:0;padding:18px 0 26px;border-bottom:1px solid #e4e8eb}
+.hero p{color:#495766}
+.hero .kicker{color:#61717e;opacity:1;text-transform:none;letter-spacing:.035em;font-size:13px}
+h1{font-size:clamp(21px,3vw,30px);font-weight:600;line-height:1.5}
+.hero nav{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px}
+.hero a{color:#354653;text-decoration:none;padding:6px 0;border-bottom:2px solid #acd6e6;font-size:15px;font-weight:600}
+.hero a:last-child{border-color:#ebd68c}
+.hero a:hover{border-color:currentColor}
+.steps li:before{background:#fff6d9;color:#493c13}
 .result,.codehint{background:#e1f8ff;color:var(--ink);font:inherit}
 .badge{background:#fff4b2;color:#584509;border:none}
 #move,#edit{scroll-margin-top:18px;border-top:6px solid #75d8fa}
