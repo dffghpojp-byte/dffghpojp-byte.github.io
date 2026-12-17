@@ -44,14 +44,36 @@ th{background:#f7f9fb;font-weight:700}
 .portfolio-back:hover{background:var(--accent2)}
 @media(max-width:760px){.grid,.two{grid-template-columns:1fr}.photo{min-height:auto}.meta{grid-template-columns:100px 1fr}.hero{padding:26px}}
 </style>
+<style>
+:root{--bg:#f1fbff;--ink:#173c51;--muted:#466477;--accent:#10658a;--accent2:#d9f5ff;--line:#c4e7f0}
+body{background:linear-gradient(145deg,#e0f7ff,#fffef6 48%,#fff7ca) fixed}
+.hero{background:linear-gradient(115deg,#a9e7ff,#e4f9ff 55%,#ffe67d);color:var(--ink);box-shadow:0 8px 28px #4799bb20}
+.hero p,.kicker{color:#25516a;opacity:1}
+h1{font-size:clamp(24px,4vw,40px);line-height:1.45}
+.hero nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero a{background:#fff;color:#135876;text-decoration:none;padding:9px 16px;border-radius:26px;font-weight:bold}
+.hero a:last-child,.steps li:before{background:#ffe474;color:#493c13}
+.result,.codehint{background:#e1f8ff;color:var(--ink);font:inherit}
+.badge{background:#fff4b2;color:#584509;border:none}
+#move,#edit{scroll-margin-top:18px;border-top:6px solid #75d8fa}
+#edit{border-color:#ffda52}
+thead th{background:#d6f4ff}#edit thead th{background:#fff2a5}
+tbody th{white-space:nowrap;background:white}
+kbd{display:inline-block;padding:1px 7px;background:#f6fbff;border:1px solid #bed5df;border-bottom-width:3px;border-radius:6px;font:bold 14px/1.6 monospace}
+td b{white-space:nowrap;color:#10658a}
+.note,.footer{font-size:14px}.card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:920px){.grid,.two{grid-template-columns:1fr}.photo img{max-height:295px}.photo{min-height:auto}}
+@media(max-width:520px){.wrap{padding:18px 12px}.card,.hero{padding:18px}td,th{padding:10px 4px}kbd{padding:1px 4px}h2{font-size:19px}.meta{grid-template-columns:78px 1fr}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <a class="portfolio-back" href="index.html#tools">← ポートフォリオに戻る</a>
   <section class="hero">
-    <div class="kicker">Mac × Bluetooth Ten Key × Karabiner-Elements</div>
+    <div class="kicker">Mac × Bluetooth Ten Key × Karabiner-Elements　/　Default profile</div>
     <h1>Mac用テンキーを<br>ショートカットデバイス化した記録</h1>
     <p>数字入力用に買ったテンキーへ「移動レイヤー」と「作業レイヤー」を追加。通常のテンキー機能を残しつつ、Kindle・表計算・コピペ・スクリーンショットまで1台にまとめた。</p>
+    <nav><a href="#move">0で移動</a><a href="#edit">Enterで編集</a></nav>
   </section>
 
   <section class="grid">
@@ -73,41 +95,52 @@ th{background:#f7f9fb;font-weight:700}
     </div>
   </section>
 
+  <section class="card" style="margin-top:22px">
+    <h2>使いながら見直したこと</h2>
+    <p>数字を入力する合間に、セルを移動したり、値だけを貼り付けたり。よく使う操作を片手で済ませたくて、テンキーに2つの役割を足しました。</p>
+    <p>以前は「元に戻す」をEnter＋0に割り当てていました。今はEnter＋/に移し、隣のEnter＋*でやり直せるようにしました。全選択、タブを閉じる、閉じたタブを開き直す操作は、中央の4・5・6にまとめています。</p>
+  </section>
   <section class="two">
-    <div class="card">
+    <div class="card" id="move">
       <h2>① 0を押しながら：移動レイヤー</h2>
       <p>0を単独で押したときは普通に「0」。0を押している間だけ数字キーを移動系キーとして使う。</p>
       <table>
         <thead><tr><th>操作</th><th>動作</th></tr></thead>
         <tbody>
-          <tr><td><span class="key">0</span> + <span class="key">7</span></td><td>Home</td></tr>
-          <tr><td><span class="key">0</span> + <span class="key">8</span></td><td class="arrow">↑</td></tr>
-          <tr><td><span class="key">0</span> + <span class="key">9</span></td><td>Page Up</td></tr>
-          <tr><td><span class="key">0</span> + <span class="key">4</span></td><td class="arrow">←</td></tr>
-          <tr><td><span class="key">0</span> + <span class="key">6</span></td><td class="arrow">→</td></tr>
-          <tr><td><span class="key">0</span> + <span class="key">1</span></td><td>End</td></tr>
-          <tr><td><span class="key">0</span> + <span class="key">2</span></td><td class="arrow">↓</td></tr>
-          <tr><td><span class="key">0</span> + <span class="key">3</span></td><td>Page Down</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>7</kbd></th><td>Home</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>8</kbd></th><td>↑</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>9</kbd></th><td>Page Up</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>4</kbd></th><td>←</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>6</kbd></th><td>→</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>1</kbd></th><td>End</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>2</kbd></th><td>↓</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>3</kbd></th><td>Page Down</td></tr>
+<tr><th scope="row"><kbd>0</kbd> 単独</th><td>通常の0</td></tr>
         </tbody>
       </table>
       <div class="note">Kindleのページ移動や表計算のセル移動などに便利。</div>
     </div>
 
-    <div class="card">
+    <div class="card" id="edit">
       <h2>② Enterを押しながら：作業レイヤー</h2>
       <p>Enter単独は通常のEnter。押している間だけ、よく使う作業ショートカットを呼び出す。</p>
       <table>
         <thead><tr><th>操作</th><th>割り当て</th></tr></thead>
         <tbody>
-          <tr><td><span class="key">Enter</span> + <span class="key">7</span></td><td>コピー　⌘C</td></tr>
-          <tr><td><span class="key">Enter</span> + <span class="key">8</span></td><td>値で貼り付け　⌘⇧V</td></tr>
-          <tr><td><span class="key">Enter</span> + <span class="key">9</span></td><td>通常貼り付け　⌘V</td></tr>
-          <tr><td><span class="key">Enter</span> + <span class="key">1</span></td><td>スペース</td></tr>
-          <tr><td><span class="key">Enter</span> + <span class="key">2</span></td><td>F2</td></tr>
-          <tr><td><span class="key">Enter</span> + <span class="key">3</span></td><td>最上移動　⌘↑</td></tr>
-          <tr><td><span class="key">Enter</span> + <span class="key">.</span></td><td>最下移動　⌘↓</td></tr>
-          <tr><td><span class="key">Enter</span> + <span class="key">,</span></td><td>範囲スクショ　⌘⇧4</td></tr>
-          <tr><td><span class="key">Enter</span> + <span class="key">0</span></td><td>戻る / Undo　⌘Z</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>7</kbd></th><td>コピー <b>⌘C</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>8</kbd></th><td>値で貼り付け <b>⌘⇧V</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>9</kbd></th><td>通常貼り付け <b>⌘V</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>4</kbd></th><td>全選択 <b>⌘A</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>5</kbd></th><td>タブ／ウィンドウを閉じる <b>⌘W</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>6</kbd></th><td>閉じたタブを開き直す <b>⌘⇧T</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>1</kbd></th><td>スペース</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>2</kbd></th><td>F2</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>3</kbd></th><td>最上部へ移動 <b>⌘↑</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>.</kbd></th><td>最下部へ移動 <b>⌘↓</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>,</kbd></th><td>範囲スクショ <b>⌘⇧4</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>/</kbd></th><td>元に戻す <b>⌘Z</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>*</kbd></th><td>やり直し <b>⌘Y</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd> 単独</th><td>通常のEnter</td></tr>
         </tbody>
       </table>
       <div class="note">Deleteはそのまま。ショートカットの挙動はアプリ側の仕様によって異なる場合がある。</div>
@@ -145,7 +178,7 @@ th{background:#f7f9fb;font-weight:700}
     <p style="margin-bottom:0">Mac対応テンキーの選択肢が少なくても、接続が安定する機種を選び、機能はKarabiner側で足すことで、かなり自由度の高いショートカットデバイスとして使える。</p>
   </section>
 
-  <div class="footer">作成日：2026-09-08　｜　使用製品：ELECOM TK-TBPM01SV</div>
+  <div class="footer">作成日：2026-09-08　｜　更新日：2026-12-17　｜　使用製品：ELECOM TK-TBPM01SV</div>
 </div>
 </body>
 </html>
